@@ -1,0 +1,9 @@
+{
+  "name": "butik-apply",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BUTIK artist application form + Netlify function that writes submissions to Notion.",
+  "engines": {
+    "node": ">=18"
+  }
+}
