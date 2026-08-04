@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BUTIK® — Artist Application</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0a0a0a;
+    --panel:#131313;
+    --line:#262626;
+    --line-soft:#1c1c1c;
+    --grey:#d4d4d4;
+    --grey-dim:#7d7d7d;
+    --white:#ffffff;
+    --red:#ef290f;
+    --red-hover:#ff3a1c;
+
+    --gap:16px;              /* grid gutter */
+    --field-gap:24px;        /* vertical rhythm between fields */
+    --section-pad:56px;      /* top/bottom of each section */
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--black);
+    color:var(--grey);
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  ::selection{background:var(--red);color:var(--white);}
+
+  /* progress rail */
+  #rail{
+    position:fixed;top:0;left:0;height:3px;width:0%;
+    background:var(--red);
+    z-index:100;
+    transition:width .15s ease;
+  }
+
+  .wrap{max-width:680px;margin:0 auto;padding:0 28px 120px;}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding:80px 0 52px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;font-weight:500;
+    letter-spacing:.22em;text-transform:uppercase;
+    color:var(--red);
+    margin:0 0 26px;
+  }
+  .hero-title{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(34px,6vw,48px);
+    font-weight:400;
+    line-height:1;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--white);
+    margin:0 0 18px;
+  }
+  .logo-mark{
+    display:block;
+    width:100%;
+    max-width:440px;
+    height:auto;
+    margin:0;
+  }
+  .logo-mark path, .logo-mark polygon{fill:var(--red);}
+  .lede{
+    margin:34px 0 0;
+    font-size:16px;
+    line-height:1.65;
+    color:var(--grey-dim);
+    max-width:54ch;
+    font-weight:400;
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section.block{
+    padding:var(--section-pad) 0;
+    border-bottom:1px solid var(--line);
+  }
+  section.block:last-of-type{border-bottom:none;}
+
+  .sec-head{
+    display:flex;
+    align-items:baseline;
+    gap:18px;
+    margin-bottom:36px;
+  }
+  .sec-num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;font-weight:500;
+    color:var(--red);
+    letter-spacing:.05em;
+    line-height:1;
+    padding-top:2px;
+  }
+  .sec-title{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:30px;
+    font-weight:400;
+    letter-spacing:.03em;
+    color:var(--white);
+    text-transform:uppercase;
+    line-height:1;
+  }
+  .sec-intro{
+    font-size:13px;
+    color:var(--grey-dim);
+    margin:-26px 0 32px;
+    max-width:54ch;
+    line-height:1.6;
+  }
+
+  /* ---------- FIELDS ---------- */
+  .field{margin-bottom:var(--field-gap);}
+  .field:last-child{margin-bottom:0;}
+  .field label{
+    display:block;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    color:var(--grey-dim);
+    margin-bottom:10px;
+  }
+  .field label .note{
+    text-transform:none;
+    letter-spacing:0;
+    font-weight:400;
+    color:#5c5c5c;
+  }
+  .hint{
+    font-size:12px;
+    color:var(--grey-dim);
+    margin-top:7px;
+    line-height:1.5;
+  }
+
+  input[type=text], input[type=email], input[type=tel], input[type=date],
+  input[type=number], input[type=url], textarea, select{
+    width:100%;
+    background:var(--panel);
+    border:1px solid var(--line);
+    color:var(--white);
+    padding:12px 14px;
+    font-size:15px;
+    font-weight:400;
+    font-family:'Inter',sans-serif;
+    line-height:1.4;
+    border-radius:2px;
+    outline:none;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  input::placeholder, textarea::placeholder{color:#4f4f4f;}
+  input:focus, textarea:focus, select:focus{
+    border-color:var(--red);
+    background:#171717;
+  }
+  input[type=date]{color-scheme:dark;}
+  textarea{resize:vertical;min-height:104px;line-height:1.55;}
+  select{
+    appearance:none;-webkit-appearance:none;cursor:pointer;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M0 0l6 8 6-8z' fill='%237d7d7d'/></svg>");
+    background-repeat:no-repeat;background-position:right 14px center;
+    padding-right:38px;
+  }
+
+  /* ---------- GRID ROWS ---------- */
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-bottom:var(--field-gap);}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--gap);margin-bottom:var(--field-gap);}
+  .row2:last-child, .row3:last-child{margin-bottom:0;}
+  .row2 .field, .row3 .field{margin-bottom:0;}
+  @media(max-width:560px){
+    .row2,.row3{grid-template-columns:1fr;gap:var(--field-gap);}
+  }
+
+  /* ---------- CHIPS ---------- */
+  .chip-group{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    border:1px solid var(--line);
+    padding:9px 15px;
+    border-radius:2px;
+    font-size:13px;
+    font-weight:500;
+    cursor:pointer;
+    user-select:none;
+    color:var(--grey);
+    line-height:1;
+    transition:border-color .12s ease, background .12s ease, color .12s ease;
+  }
+  .chip:hover{border-color:var(--grey-dim);}
+  .chip.active{background:var(--red);border-color:var(--red);color:var(--white);}
+  .chip input{display:none;}
+
+  .charcount{
+    font-size:11px;
+    color:var(--grey-dim);
+    text-align:right;
+    margin-top:6px;
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:.03em;
+  }
+
+  /* ---------- DECLARATIONS ---------- */
+  .decl-group{margin-top:36px;padding-top:32px;border-top:1px solid var(--line-soft);}
+  .decl-title{
+    font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--grey-dim);margin:0 0 18px;
+  }
+  .decl{display:flex;gap:13px;align-items:flex-start;margin-bottom:15px;}
+  .decl:last-child{margin-bottom:0;}
+  .decl input{
+    margin:2px 0 0;
+    accent-color:var(--red);
+    width:16px;height:16px;
+    flex-shrink:0;cursor:pointer;
+  }
+  .decl label{
+    font-size:14px;color:var(--grey);line-height:1.55;
+    text-transform:none;letter-spacing:0;font-weight:400;
+    cursor:pointer;
+  }
+
+  /* ---------- SUBMIT ---------- */
+  .submit-block{padding:56px 0 24px;}
+  button#submitBtn{
+    background:var(--red);color:var(--white);border:none;
+    font-family:'Bebas Neue',sans-serif;
+    font-size:23px;font-weight:400;letter-spacing:.08em;
+    padding:19px 56px;cursor:pointer;border-radius:2px;
+    transition:background .12s ease;
+    width:100%;
+  }
+  button#submitBtn:hover{background:var(--red-hover);}
+  button#submitBtn:disabled{background:#333;color:#888;cursor:not-allowed;}
+  .err{
+    color:var(--red);font-size:13px;
+    margin-top:16px;text-align:center;display:none;
+  }
+
+  /* ---------- SUCCESS ---------- */
+  #successScreen{display:none;text-align:center;padding:150px 28px;}
+  #successScreen .tick{
+    font-size:64px;color:var(--red);display:block;
+    margin-bottom:24px;line-height:1;
+  }
+  #successScreen h2{
+    font-family:'Bebas Neue',sans-serif;color:var(--white);
+    font-size:42px;font-weight:400;letter-spacing:.03em;margin:0 0 18px;
+  }
+  #successScreen p{max-width:44ch;margin:0 auto;line-height:1.65;font-size:15px;color:var(--grey-dim);}
+
+  /* ---------- FOOTER ---------- */
+  footer.foot{
+    text-align:center;padding:40px 0 0;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;font-weight:400;letter-spacing:.14em;color:var(--grey-dim);
+    text-transform:uppercase;
+  }
+
+  .required:after{content:" *";color:var(--red);}
+</style>
+</head>
+<body>
+<div id="rail"></div>
+
+<div class="wrap" id="formWrap">
+
+  <header class="hero">
+    <div class="eyebrow">Artist Application</div>
+    <h1 class="hero-title">Apply to join</h1>
+    <svg class="logo-mark" viewBox="0 0 757.6 75" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BUTIK®">
+      <path d="M143,37.7c5.6,1.2,9.1,4.8,9.9,10,.7,4.5.2,9.8-3.2,13.1-3,3-7.2,3.6-11.5,3.7H10.6s0-54.2,0-54.2h129.7c4.3.7,8.1,1.7,10.2,5.5,2.4,4.3,2.4,9.8.8,14.4-1.3,4-4.5,6-8.3,7.4ZM89.6,26.6c0-2.6-2-4.8-5.2-4.8h-11.8c.3,3.6.3,6.8,0,10.6,8.6-.2,17.2,1.6,17-5.8ZM84.4,54.7c3.7,0,6-3.1,5.9-5.9-.1-3.2-2.3-5.8-5.9-5.8h-11.9c.4,3.8.4,7.6,0,11.9h11.9Z"/>
+      <polygon points="670.2 24.8 680.5 64.6 613.6 64.6 609.4 46.8 597.1 53.6 597 64.6 533.3 64.6 533.3 10.4 597 10.4 597.1 25.9 616 10.4 674.5 10.5 645 27.3 662.3 26.6 670.2 24.8"/>
+      <polygon points="403 64.6 338.7 64.6 338.6 22.3 333.3 27.7 323.6 37.9 313.8 48.1 306.7 55.6 299.1 48.1 299.1 10.4 442.9 10.4 442.9 47.4 435.4 55.6 425.1 45.1 414 33.5 403.1 22.2 403 64.6"/>
+      <path d="M289.7,10.4v36.5c-.6,4.7-.8,9.2-4.2,12.7-3.9,3.2-8.7,4.9-14.1,4.9h-88c-5.6,0-10.5-1.6-14.7-4.9-2.8-3.4-4-7.6-4-12.2l-.2-37.1h63.8s.1,35.4.1,35.4c0,2.1,1.1,4.7,2.2,5.9,1.6,1.6,4.1,2.3,6.4,2.2,4.9.4,8.4-2.7,8.8-7.5V10.4s43.8,0,43.8,0Z"/>
+      <polygon points="517.7 64.6 453.9 64.6 453.9 10.4 517.7 10.4 517.7 64.6"/>
+      <path d="M720.4,64.6c-5.3,0-9.9-1.2-14-3.5-4.1-2.3-7.2-5.5-9.5-9.6-2.3-4.1-3.4-8.7-3.4-13.9,0-5.3,1.1-9.9,3.4-14,2.3-4.1,5.4-7.3,9.5-9.6,4.1-2.4,8.7-3.6,14-3.6,5.2,0,9.8,1.2,13.8,3.6,4,2.4,7.2,5.6,9.4,9.6,2.3,4.1,3.4,8.7,3.4,14,0,5.2-1.1,9.8-3.4,13.9-2.3,4.1-5.4,7.3-9.4,9.6-4,2.3-8.6,3.5-13.8,3.5ZM720.4,59.8c4.4,0,8.1-1,11.3-2.9,3.2-1.9,5.6-4.6,7.4-7.9,1.8-3.4,2.7-7.2,2.7-11.4,0-4.4-.9-8.2-2.7-11.5-1.8-3.3-4.3-5.9-7.4-7.8-3.2-1.9-6.9-2.9-11.3-2.9-4.4,0-8.2,1-11.4,2.9-3.3,1.9-5.8,4.5-7.6,7.8-1.8,3.3-2.7,7.1-2.7,11.5,0,4.3.9,8.1,2.7,11.4,1.8,3.3,4.3,6,7.6,7.9,3.3,1.9,7.1,2.9,11.4,2.9ZM709.7,51.8v-28.8s12.7,0,12.7,0c3,0,5.4.8,7.2,2.3,1.7,1.6,2.6,3.7,2.6,6.5,0,2.7-.9,4.8-2.6,6.4-1.7,1.6-4.1,2.3-7.2,2.3h-6.4s0,11.2,0,11.2h-6.3ZM716,35.4h5.9c1.2,0,2.1-.3,2.9-.8.8-.5,1.1-1.4,1.1-2.7,0-1.2-.4-2.1-1.1-2.6-.8-.5-1.7-.7-2.9-.7h-5.9s0,6.8,0,6.8ZM725.8,51.8l-8.3-13.3h6.8s9,13.3,9,13.3h-7.5Z"/>
+    </svg>
+    <p class="lede">We represent artists with a distinct voice, a clear artistic direction, and a long-term vision. We're always looking for exceptional DJs, producers, live acts, musicians and multidisciplinary artists. If you believe your art & work aligns with BUTIK, we'd love to hear from you.</p>
+  </header>
+
+  <form id="butikForm" novalidate>
+
+    <!-- 1 -->
+    <section class="block">
+      <div class="sec-head"><span class="sec-num">01</span><span class="sec-title">Personal Information</span></div>
+      <div class="row2">
+        <div class="field"><label class="required">Full Name</label><input type="text" id="fullName" required></div>
+        <div class="field"><label>Artist Name</label><input type="text" id="artistName"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label class="required">Email Address</label><input type="email" id="email" required></div>
+        <div class="field"><label class="required">Phone Number</label><input type="tel" id="phone" required></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label class="required">Country</label><input type="text" id="country" required></div>
+        <div class="field"><label class="required">City</label><input type="text" id="city" required></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Nationality</label><input type="text" id="nationality"></div>
+        <div class="field"><label>Date of Birth</label><input type="date" id="dob"></div>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="block">
+      <div class="sec-head"><span class="sec-num">02</span><span class="sec-title">Artist Profile</span></div>
+      <div class="field">
+        <label class="required">Primary Discipline</label>
+        <select id="discipline" required>
+          <option value="">Select...</option>
+          <option>DJ</option><option>Producer</option><option>Live Act</option>
+          <option>Band</option><option>Vocalist</option><option>Musician</option>
+          <option>Hybrid Live</option><option>Other</option>
+        </select>
+      </div>
+      <div class="field" id="disciplineOtherField" style="display:none;">
+        <label>Please Specify</label>
+        <input type="text" id="disciplineOther" placeholder="Tell us what you do">
+      </div>
+      <div class="field">
+        <label>Genres <span class="note">(multi-select)</span></label>
+        <div class="chip-group" id="genreGroup"></div>
+      </div>
+      <div class="field" id="genreOtherField" style="display:none;">
+        <label>Please Specify</label>
+        <input type="text" id="genreOther" placeholder="Tell us what genre(s)">
+      </div>
+      <div class="row2">
+        <div class="field"><label>Years Active</label><input type="text" id="yearsActive" placeholder="e.g. 5"></div>
+        <div class="field"><label>Current Location</label><input type="text" id="currentLocation"></div>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="block">
+      <div class="sec-head"><span class="sec-num">03</span><span class="sec-title">About You</span></div>
+      <div class="field">
+        <label>Short Bio <span class="note">(150–300 words)</span></label>
+        <textarea id="bio" style="min-height:160px" placeholder="Tell us about your artistic vision, what inspires your music, and what makes your project unique."></textarea>
+        <div class="charcount" id="bioCount">0 words</div>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="block">
+      <div class="sec-head"><span class="sec-num">04</span><span class="sec-title">Music &amp; Portfolio</span></div>
+      <p class="sec-intro">Can't provide a link or file for something below? Leave it blank.</p>
+      <div class="row2">
+        <div class="field"><label>Spotify</label><input type="url" id="spotify" placeholder="https://"></div>
+        <div class="field"><label>SoundCloud</label><input type="url" id="soundcloud" placeholder="https://"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Bandcamp</label><input type="url" id="bandcamp" placeholder="https://"></div>
+        <div class="field"><label>Apple Music</label><input type="url" id="appleMusic" placeholder="https://"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Beatport</label><input type="url" id="beatport" placeholder="https://"></div>
+        <div class="field"><label>YouTube</label><input type="url" id="youtube" placeholder="https://"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Instagram</label><input type="url" id="instagram" placeholder="https://"></div>
+        <div class="field"><label>Resident Advisor</label><input type="url" id="ra" placeholder="https://"></div>
+      </div>
+      <div class="field"><label>Website</label><input type="url" id="website" placeholder="https://"></div>
+      <div class="row3">
+        <div class="field"><label>Press Kit</label><input type="url" id="pressKit" placeholder="Drive / Dropbox link"><div class="hint">Paste a shareable link (PDF)</div></div>
+        <div class="field"><label>Artist Photos</label><input type="url" id="photos" placeholder="Drive / Dropbox link"><div class="hint">Paste a shareable link</div></div>
+        <div class="field"><label>Logo (optional)</label><input type="url" id="logo" placeholder="Drive / Dropbox link"></div>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="block">
+      <div class="sec-head"><span class="sec-num">05</span><span class="sec-title">Music</span></div>
+      <div class="field">
+        <label>Tracks — Private Links</label>
+        <input type="url" id="trackLinks" placeholder="SoundCloud / Dropbox / Google Drive link to your latest tracks">
+      </div>
+      <div class="row2">
+        <div class="field"><label>Latest Release</label><input type="text" id="latestRelease"></div>
+        <div class="field"><label>Upcoming Releases</label><input type="text" id="upcomingReleases"></div>
+      </div>
+      <div class="field"><label>Labels You've Released On</label><input type="text" id="labels"></div>
+    </section>
+
+    <!-- 6 -->
+    <section class="block">
+      <div class="sec-head"><span class="sec-num">06</span><span class="sec-title">Performance Experience</span></div>
+      <div class="field"><label>Countries Performed In</label><input type="text" id="countriesPerformed"></div>
+      <div class="field"><label>Notable Clubs / Festivals</label><textarea id="notableVenues"></textarea></div>
+      <div class="field"><label>Recent Gigs</label><textarea id="recentGigs"></textarea></div>
+      <div class="field"><label>Upcoming Bookings</label><textarea id="upcomingBookings"></textarea></div>
+      <div class="field"><label>Touring Availability</label><input type="text" id="touringAvailability"></div>
+      <div class="row2">
+        <div class="field">
+          <label>Passport Available?</label>
+          <div class="radio-group chip-group" id="passportGroup"></div>
+        </div>
+        <div class="field"><label>Visa Restrictions?</label><input type="text" id="visaRestrictions"></div>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="block">
+      <div class="sec-head"><span class="sec-num">07</span><span class="sec-title">Representation</span></div>
+      <div class="field">
+        <label>Are You Currently Represented?</label>
+        <div class="chip-group" id="repGroup"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Agency / Manager Name</label><input type="text" id="repName"></div>
+        <div class="field"><label>Is Your Agreement Exclusive?</label><input type="text" id="repExclusive"></div>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section class="block">
+      <div class="sec-head"><span class="sec-num">08</span><span class="sec-title">Social Presence</span></div>
+      <div class="row3">
+        <div class="field"><label>Instagram Followers</label><input type="number" id="igFollowers" min="0"></div>
+        <div class="field"><label>Spotify Monthly Listeners</label><input type="number" id="spotifyListeners" min="0"></div>
+        <div class="field"><label>YouTube Subscribers</label><input type="number" id="ytSubs" min="0"></div>
+      </div>
+      <div class="field"><label>Newsletter / Mailing List (optional)</label><input type="text" id="newsletter"></div>
+    </section>
+
+    <!-- 9 -->
+    <section class="block">
+      <div class="sec-head"><span class="sec-num">09</span><span class="sec-title">Why BUTIK?</span></div>
+      <div class="field"><label>Why Do You Want to Join BUTIK?</label><textarea id="whyButik"></textarea></div>
+      <div class="field"><label>What Are Your Goals Over the Next 2 Years?</label><textarea id="goals"></textarea></div>
+      <div class="field"><label>How Do You Think BUTIK Can Help Your Career?</label><textarea id="howHelp"></textarea></div>
+    </section>
+
+    <!-- 10 -->
+    <section class="block">
+      <div class="sec-head"><span class="sec-num">10</span><span class="sec-title">Additional Information</span></div>
+      <div class="field"><label>Anything Else You'd Like Us to Know?</label><textarea id="additional"></textarea></div>
+
+      <div class="decl-group">
+        <p class="decl-title">Declaration</p>
+        <div class="decl"><input type="checkbox" id="d1" required><label for="d1">I confirm that all information provided is accurate.</label></div>
+        <div class="decl"><input type="checkbox" id="d2" required><label for="d2">I understand that submitting this application does not guarantee representation.</label></div>
+        <div class="decl"><input type="checkbox" id="d3" required><label for="d3">I agree to BUTIK reviewing my materials and contacting me regarding my application.</label></div>
+      </div>
+    </section>
+
+    <div class="submit-block">
+      <button type="submit" id="submitBtn">SUBMIT APPLICATION</button>
+      <div class="err" id="errMsg">Please complete all required fields and confirm the declarations above.</div>
+    </div>
+
+  </form>
+
+  <footer class="foot">BUTIK® — SOUND WITH INTENTION</footer>
+</div>
+
+<div id="successScreen">
+  <span class="tick">✓</span>
+  <h2>APPLICATION RECEIVED</h2>
+  <p>Thank you for applying to BUTIK. We review every submission carefully — if there's alignment, our team will be in touch.</p>
+</div>
+
+<script>
+  const GENRES = ["House","Techno","Minimal","Indie Dance","Organic House","Afro House","Electronica","Breakbeat","Jazz","Alternative","Disco","Downtempo","Ambient","Global Sounds","Other"];
+  const genreGroup = document.getElementById('genreGroup');
+  const genreOtherField = document.getElementById('genreOtherField');
+  const selectedGenres = new Set();
+  GENRES.forEach(g=>{
+    const chip = document.createElement('div');
+    chip.className='chip';
+    chip.textContent=g;
+    chip.onclick=()=>{
+      chip.classList.toggle('active');
+      if(selectedGenres.has(g)) selectedGenres.delete(g); else selectedGenres.add(g);
+      if(g === 'Other'){
+        genreOtherField.style.display = selectedGenres.has('Other') ? 'block' : 'none';
+      }
+    };
+    genreGroup.appendChild(chip);
+  });
+
+  function buildSingleChoice(containerId, options, store){
+    const el = document.getElementById(containerId);
+    options.forEach(opt=>{
+      const chip=document.createElement('div');
+      chip.className='chip';
+      chip.textContent=opt;
+      chip.onclick=()=>{
+        [...el.children].forEach(c=>c.classList.remove('active'));
+        chip.classList.add('active');
+        store.value = opt;
+      };
+      el.appendChild(chip);
+    });
+  }
+  const passportChoice = {value:''};
+  buildSingleChoice('passportGroup', ["Yes","No"], passportChoice);
+  const repChoice = {value:''};
+  buildSingleChoice('repGroup', ["No","Booking Agency","Management","Record Label","Publisher"], repChoice);
+
+  const disciplineSelect = document.getElementById('discipline');
+  const disciplineOtherField = document.getElementById('disciplineOtherField');
+  disciplineSelect.addEventListener('change', ()=>{
+    disciplineOtherField.style.display = disciplineSelect.value === 'Other' ? 'block' : 'none';
+  });
+
+  const bio = document.getElementById('bio');
+  const bioCount = document.getElementById('bioCount');
+  bio.addEventListener('input', ()=>{
+    const words = bio.value.trim() ? bio.value.trim().split(/\s+/).length : 0;
+    bioCount.textContent = words + (words === 1 ? ' word' : ' words');
+    bioCount.style.color = (words > 0 && (words < 150 || words > 300)) ? '#ef290f' : '#7d7d7d';
+  });
+
+  window.addEventListener('scroll', ()=>{
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop)/(h.scrollHeight - h.clientHeight) * 100;
+    document.getElementById('rail').style.width = scrolled + '%';
+  });
+
+  function slugify(s){
+    return (s||'unknown').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
+  }
+
+  const val = id => { const el = document.getElementById(id); return el ? el.value : ''; };
+
+  document.getElementById('butikForm').addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const errEl = document.getElementById('errMsg');
+
+    const requiredIds = ['fullName','email','phone','country','city'];
+    let firstMissing = requiredIds.find(id => !val(id).trim());
+    if(!firstMissing && !val('discipline')) firstMissing = 'discipline';
+
+    const declsOk = document.getElementById('d1').checked
+      && document.getElementById('d2').checked
+      && document.getElementById('d3').checked;
+
+    if(firstMissing || !declsOk){
+      errEl.style.display='block';
+      const target = document.getElementById(firstMissing) || document.getElementById('d1');
+      if(target){ target.focus({preventScroll:true}); target.scrollIntoView({behavior:'smooth', block:'center'}); }
+      return;
+    }
+    errEl.style.display='none';
+
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'SUBMITTING…';
+
+    const data = {
+      fullName: val('fullName'),
+      artistName: val('artistName'),
+      email: val('email'),
+      phone: val('phone'),
+      country: val('country'),
+      city: val('city'),
+      nationality: val('nationality'),
+      dob: val('dob'),
+      discipline: val('discipline'),
+      disciplineOther: val('disciplineOther'),
+      genres: [...selectedGenres],
+      genreOther: val('genreOther'),
+      yearsActive: val('yearsActive'),
+      currentLocation: val('currentLocation'),
+      bio: val('bio'),
+      links: {
+        spotify: val('spotify'),
+        soundcloud: val('soundcloud'),
+        bandcamp: val('bandcamp'),
+        appleMusic: val('appleMusic'),
+        beatport: val('beatport'),
+        youtube: val('youtube'),
+        instagram: val('instagram'),
+        residentAdvisor: val('ra'),
+        website: val('website'),
+        pressKit: val('pressKit'),
+        photos: val('photos'),
+        logo: val('logo'),
+        trackLinks: val('trackLinks')
+      },
+      latestRelease: val('latestRelease'),
+      upcomingReleases: val('upcomingReleases'),
+      labels: val('labels'),
+      countriesPerformed: val('countriesPerformed'),
+      notableVenues: val('notableVenues'),
+      recentGigs: val('recentGigs'),
+      upcomingBookings: val('upcomingBookings'),
+      touringAvailability: val('touringAvailability'),
+      passportAvailable: passportChoice.value,
+      visaRestrictions: val('visaRestrictions'),
+      represented: repChoice.value,
+      repName: val('repName'),
+      repExclusive: val('repExclusive'),
+      igFollowers: val('igFollowers'),
+      spotifyListeners: val('spotifyListeners'),
+      ytSubs: val('ytSubs'),
+      newsletter: val('newsletter'),
+      whyButik: val('whyButik'),
+      goals: val('goals'),
+      howHelp: val('howHelp'),
+      additional: val('additional'),
+      submittedAt: new Date().toISOString()
+    };
+
+    try{
+      const res = await fetch('/.netlify/functions/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      if(!res.ok){
+        const info = await res.json().catch(() => ({}));
+        throw new Error(info.error || ('Server returned ' + res.status));
+      }
+    }catch(err){
+      console.error('Submission error', err);
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'SUBMIT APPLICATION';
+      errEl.textContent = 'Something went wrong sending your application. Please try again, or email us directly.';
+      errEl.style.display = 'block';
+      errEl.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+
+    document.getElementById('formWrap').style.display='none';
+    document.getElementById('successScreen').style.display='block';
+    window.scrollTo(0,0);
+  });
+</script>
+</body>
+</html>
