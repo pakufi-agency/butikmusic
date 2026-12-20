@@ -1,9 +1,13 @@
+# Netlify build for the Next.js site.
+# Netlify detects Next.js and runs it through its own Next.js runtime.
+# Site mode, mail and Notion settings are environment variables:
+# set them in Netlify → Site configuration → Environment variables
+# (see .env.example). NEXT_PUBLIC_* values are read at build time,
+# so redeploy after changing them.
+
 [build]
-  publish = "."
-  functions = "netlify/functions"
+  command = "npm run build"
+  publish = ".next"
 
 [build.environment]
-  NODE_VERSION = "18"
-
-[functions]
-  node_bundler = "esbuild"
+  NODE_VERSION = "22"
